@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Live Previewer</title>
+    <!-- Github Markdown CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown-latest.min.css">
+    <!-- Marked.js for parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: #24292e;
+            color: #d1d5da;
+        }
+
+        .pane {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #1b1f23;
+        }
+
+        .header {
+            background-color: #1f2428;
+            padding: 10px 20px;
+            font-weight: 600;
+            border-bottom: 1px solid #1b1f23;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        textarea {
+            flex: 1;
+            width: 100%;
+            border: none;
+            padding: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            resize: none;
+            outline: none;
+            background-color: #2f363d;
+            color: #e1e4e8;
+            box-sizing: border-box;
+        }
+
+        #previewPane {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: white; /* GitHub markdown looks best on white */
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div class="pane">
+        <div class="header">Editor (Markdown)</div>
+        <textarea id="editor" spellcheck="false"># Live Markdown Preview
+        
+## Subtitle
+Write your markdown on the left side, and see the preview on the right.
+
+- **Bold text**
+- *Italic text*
+- [Links](https://github.com)
+
+```javascript
+// Code blocks work too!
+function greet() {
+    console.log("Hello world!");
+}
+```
+</textarea>
+    </div>
+    
+    <div class="pane" style="border-right: none;">
+        <div class="header" style="background-color: #f6f8fa; color: #24292e; border-bottom: 1px solid #e1e4e8;">Preview</div>
+        <div id="previewPane" class="markdown-body"></div>
+    </div>
+
+    <script>
+        const editor = document.getElementById('editor');
+        const previewPane = document.getElementById('previewPane');
+
+        function updatePreview() {
+            previewPane.innerHTML = marked.parse(editor.value);
+        }
+
+        editor.addEventListener('input', updatePreview);
+        // Initial render
+        updatePreview();
+    </script>
+</body>
+</html>
